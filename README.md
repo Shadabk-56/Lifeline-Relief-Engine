@@ -219,18 +219,12 @@ Full justification, including when each choice would fail, is in [`proposal.pdf`
 | **Shadab Ahad** | 24I-3053 | A |
 | **Muhammad Shahnawaz** | 24I-4087 | A |
 
-This is a two-member group with the instructor's permission. For Iteration 1 all commits were pushed from one account with the instructor's permission (see [`docs/commit_note.md`](docs/commit_note.md)); from Iteration 2 each member commits from his own account.
-
 ---
-
-## 📝 Notes and honesty statement
-
-- **Conventions the statement leaves open:** `wave_no` and `tour.step` start at 0; `rule_no` and `part` start at 1. The nearest-neighbour tour is checked with both tie rules.
-- **AI assistance:** AI tools were used to help build the generator, validator and documents. Both members are responsible for every submitted line and must be able to explain it.
-- All data is synthetic. Results are reproducible from the group seed.
 
 <div align="center">
 
-*Course: Design and Analysis of Algorithms · NUCES Islamabad · Group 31*
+*Course: Design and Analysis of Algorithms · Group 31*
+
+**🚀 Built at FAST-NUCES, Islamabad Campus**
 
 </div>
