@@ -1,0 +1,227 @@
+==============================================================================
+PART 1 - full validation of cases.xlsx (all 50 cases, all rules V1-V8)
+==============================================================================
+31-00: PASS
+31-01: PASS
+31-02: PASS
+31-03: PASS
+31-04: PASS
+31-05: PASS
+31-06: PASS
+31-07: PASS
+31-08: PASS
+31-09: PASS
+31-10: PASS
+31-11: PASS
+31-12: PASS
+31-13: PASS
+31-14: PASS
+31-15: PASS
+31-16: PASS
+31-17: PASS
+31-18: PASS
+31-19: PASS
+31-20: PASS
+31-21: PASS
+31-22: PASS
+31-23: PASS
+31-24: PASS
+31-25: PASS
+31-26: PASS
+31-27: PASS
+31-28: PASS
+31-29: PASS
+31-30: PASS
+31-31: PASS
+31-32: PASS
+31-33: PASS
+31-34: PASS
+31-35: PASS
+31-36: PASS
+31-37: PASS
+31-38: PASS
+31-39: PASS
+31-40: PASS
+31-41: PASS
+31-42: PASS
+31-43: PASS
+31-44: PASS
+31-45: PASS
+31-46: PASS
+31-47: PASS
+31-48: PASS
+31-49: PASS
+SUMMARY: 50/50 cases PASS, 0 workbook-level problems
+RESULT: PASS
+
+==============================================================================
+PART 2 - validator tests (valid copies must PASS, broken copies must be REJECTED)
+==============================================================================
+
+[broken_validA_01_disconnected_network.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V4: network not connected before closures
+        V3: wave road 6 does not exist
+        V3: wave road 5 does not exist
+        V7: story2 avg degree 1.67
+
+[broken_validA_02_duplicate_crate_id.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V3: crate_id not 1..n
+
+[broken_validA_03_wrong_pattern_count.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V5: pattern 0 count 14 but real count is 13
+
+[broken_validA_04_tour_not_permutation.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V6: tour is not a permutation of all sites starting at site 0
+
+[broken_validA_05_weight_out_of_range.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V2: crate 1 weight 21
+
+[broken_validA_06_safety_planted_violates_rule.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V6: planted assignment violates rule 1
+        V6: planted assignment violates rule 3
+        V6: planted assignment violates rule 12
+        V6: planted assignment violates rule 17
+
+[broken_validA_07_wave_road_in_two_waves.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V4: waves are not disjoint
+        V4: wave 1 has 2 roads (limit 1)
+   WORKBOOK: FAIL - V1: waves not sorted by case_id then second column
+
+[broken_validA_08_capacity_out_of_range.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V2: capacity 1000000 not 10-70% of 167
+        V5: claim cargo_opt=300 but recomputed 712
+
+[broken_validA_09_cover_misses_edge.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V6: sensor_k 2 must equal cover size and lie in 2..n/2
+        V6: planted cover misses an edge
+
+[broken_validA_10_ration_target_mismatch.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V6: planted rations do not sum to the target
+
+[broken_validA_11_edit_bound_below_true.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V5: edit_bound 0 not in [1, 34]
+
+[broken_validA_12_window_finish_before_start.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V2: window 1 times 1329-1328
+
+[broken_validA_13_wrong_scenario.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V1: scenario 3 should be 2
+
+[broken_validA_14_wrong_header.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V1: no rows for sheets ['crates']
+   WORKBOOK: FAIL - V1: sheet crates header ['case_id', 'crate_id', 'cat', 'kilos', 'value', 'expiry', 'serial'] != ['case_id', 'crate_id', 'cat', 'weight', 'value', 'expiry', 'serial']
+
+[broken_validA_15_bad_penalty.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V2: loc 1 penalty 3
+
+[broken_validA_16_target_is_hq.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V2: target 0 must be a shelter or hospital
+
+[broken_validA_17_claim_cargo_wrong.xlsx] -> REJECTED (as expected)
+   31-07: FAIL
+        V5: claim cargo_opt=301 but recomputed 300
+
+[broken_validB_01_disconnected_network.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V4: network not connected before closures
+        V3: wave road 68 does not exist
+
+[broken_validB_02_duplicate_crate_id.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V3: crate_id not 1..n
+
+[broken_validB_03_wrong_pattern_count.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V5: pattern 0 count 41 but real count is 40
+
+[broken_validB_04_tour_not_permutation.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V6: tour is not a permutation of all sites starting at site 0
+
+[broken_validB_05_weight_out_of_range.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V2: crate 1 weight 21
+
+[broken_validB_06_safety_planted_violates_rule.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V6: planted assignment violates rule 2
+        V6: planted assignment violates rule 5
+        V6: planted assignment violates rule 6
+        V6: planted assignment violates rule 17
+        V6: planted assignment violates rule 18
+        V6: planted assignment violates rule 21
+        V6: planted assignment violates rule 30
+        V6: planted assignment violates rule 39
+        V6: planted assignment violates rule 42
+        V6: planted assignment violates rule 53
+        V6: planted assignment violates rule 54
+        V6: planted assignment violates rule 56
+        ... and 15 more
+
+[broken_validB_07_wave_road_in_two_waves.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V4: waves are not disjoint
+   WORKBOOK: FAIL - V1: waves not sorted by case_id then second column
+
+[broken_validB_08_capacity_out_of_range.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V2: capacity 1000000 not 10-70% of 585
+
+[broken_validB_09_cover_misses_edge.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V6: sensor_k 5 must equal cover size and lie in 2..n/2
+        V6: planted cover misses an edge
+
+[broken_validB_10_ration_target_mismatch.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V6: planted rations do not sum to the target
+
+[broken_validB_11_edit_bound_below_true.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V5: edit_bound 0 not in [2, 99]
+
+[broken_validB_12_window_finish_before_start.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V2: window 1 times 1137-1136
+
+[broken_validB_13_wrong_scenario.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V1: scenario 4 should be 3
+
+[broken_validB_14_wrong_header.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V1: no rows for sheets ['crates']
+   WORKBOOK: FAIL - V1: sheet crates header ['case_id', 'crate_id', 'cat', 'kilos', 'value', 'expiry', 'serial'] != ['case_id', 'crate_id', 'cat', 'weight', 'value', 'expiry', 'serial']
+
+[broken_validB_15_bad_penalty.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V2: loc 1 penalty 3
+
+[broken_validB_16_target_is_hq.xlsx] -> REJECTED (as expected)
+   31-26: FAIL
+        V2: target 0 must be a shelter or hospital
+
+[validA_tierS_31-07.xlsx] -> PASS (as expected)
+   31-07: PASS
+
+[validB_tierM_31-26.xlsx] -> PASS (as expected)
+   31-26: PASS
+
+TEST SUMMARY: 2 valid copies passed, 33/33 broken copies rejected.
+OVERALL: ALL CHECKS BEHAVED AS EXPECTED
