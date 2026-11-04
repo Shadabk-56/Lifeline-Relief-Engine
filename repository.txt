@@ -1,2 +1,2 @@
 PASTE THE LINK TO YOUR PRIVATE GITHUB REPOSITORY HERE
-(repository name: 24I-3053-A_24I-4087-A  -> section A)
+https://github.com/Shadabk-56/24I-3053-A_24I-4087-A
