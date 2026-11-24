@@ -1,0 +1,2 @@
+LIFELINE master dataset, release v1 (2026-11-12)
+cases.csv sha256 9cd8989098ccac9c16d4f8031217fd298f88b9ca6dbb8c473e4a4b4c906038c4

@@ -1,0 +1,5 @@
+Figure 1. A  Relief inventory (0/1 knapsack): median time of 5 runs (bars: interquartile range) and main operation count against input size, log-log axes.
+Figure 2. B  Route planning (shortest paths): median time of 5 runs (bars: interquartile range) and main operation count against input size, log-log axes.
+Figure 3. C  Rescue scheduling (weighted intervals): median time of 5 runs (bars: interquartile range) and main operation count against input size, log-log axes.
+Figure 4. D  Emergency queue: median time of 5 runs (bars: interquartile range) and main operation count against input size, log-log axes.
+Figure 5. F  Network planning (spanning tree): median time of 5 runs (bars: interquartile range) and main operation count against input size, log-log axes.
