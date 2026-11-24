@@ -1,0 +1,7 @@
+python 3.13.5
+platform Windows-11-10.0.26200-SP0
+processor Intel64 Family 6 Model 142 Stepping 10, GenuineIntel
+numpy 2.4.4
+single-threaded, one process per measurement
+timing: 1 discarded warm-up, median of 5 runs, IQR = Q3-Q1 (numpy linear percentiles); data loading and instance building excluded; timeout 300 s
+quick=False
