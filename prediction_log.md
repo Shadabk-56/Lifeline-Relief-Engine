@@ -58,6 +58,6 @@
 * **Experiment:** seven-day campaign on the five default cases.
 * **Numeric prediction:** the story-5 landslide cases lose the trip on at least 3 of the 7 days because the waves cut a target off; on trap 47 ratio greedy/DP is below 60% on day 1; on trap 48 the fewest-roads route costs at least 1.5 times the cheapest on day 1; DP and Dijkstra results never disagree with their baselines (0 invariant errors).
 * **Reasoning:** these follow from the signature and trap rules the validator already checks.
-* **Result:** \_\_\_\_
-* **What I got wrong and why:** \_\_\_\_
+* **Result:** Campaign ran on 5 cases from our sample (1-10 tier S story 5, 1-23 tier M, 1-43 tier L, 1-47 trap 47, 1-48 trap 48) with no invariant error on any day. Trap 47, day 1: greedy loaded value 20 against DP value 100 (20.0% of optimum; 13.3% on day 5). Trap 48, day 1: the fewest-roads route cost 66,883 against 10,612 for the cheapest route (6.3 times). The story-5 case 1-10 lost the trip on 2 of 7 days (days 4 and 7).
+* **What I got wrong and why:** I predicted at least 3 lost days for the story-5 case; it lost only 2. Case 1-10 has just 3 waves, and day 6 (all waves closed) still left target\_2 reachable because it sits one road from the HQ. Trips were lost on days when the closed roads cut off the day’s target, so the number of lost days depends on which target is the day’s destination and where it sits, not on the story. Case 1-48 lost the trip on 4 of 7 days, more than the landslide case.
 
