@@ -9,8 +9,8 @@
 * **Expected winner:** greedy is faster at every size (it does less work); the DP is the one that is optimal.
 * **Numeric prediction:** DP cells = n\*W is about 3.2 n^2, so DP ops slope 2.0 (+-0.1) and DP time slope 2.0 (+-0.3). Greedy ops slope 1.1 (1.0 to 1.3) because the merge sort does n log n comparisons. Ratio (DP/greedy time) at n = 1600 between 50 and 500.
 * **Reasoning:** the DP loop touches every capacity cell for every crate; W is proportional to n here, hence n^2. Greedy sorts and scans once. A pure-Python cell update costs about as much as one comparison, so the ratio is close to W/log n.
-* **Result:** \_\_\_\_
-* **What I got wrong and why:** \_\_\_\_
+* **Result:** DP ops slope 1.96 (95% CI 1.95-1.98), DP time slope 2.01 (R2 0.9997), greedy ops slope 1.20, DP/greedy time ratio at n=1600 is 109x. Greedy was faster at every size.
+* **What I got wrong and why:** Nothing outside tolerance. The greedy ops slope (1.20) is above 1.0 because the merge sort does n log n comparisons, so the local slope on log-log axes is slightly above 1.
 
 ## Entry 2 - Module B (owner: Shadab) - shortest\_path\_vs\_V
 
@@ -19,8 +19,8 @@
 * **Expected winner:** heap Dijkstra for V >= 1000.
 * **Numeric prediction:** heap Dijkstra relaxations slope 1.0 (+-0.05); array Dijkstra comparisons+relaxations slope 2.0 (+-0.1). Bellman-Ford stops early, and on random sparse graphs the number of rounds is about the diameter (small), so I expect its slope between 1.0 and 1.5 and NOT the O(VE) = quadratic of the worst case; its time at V = 4000 is 2 to 20 times the heap Dijkstra time. At V = 250 heap and array Dijkstra are within a factor 2 of each other; crossover (heap faster) between V = 250 and V = 1000.
 * **Reasoning:** random graphs have a small diameter, so Bellman-Ford needs few rounds; the O(VE) bound needs a long shortest-path tree (like trap case 48), which the random networks do not have. The hand-written Python heap has a large constant, delaying the crossover with the array version.
-* **Result:** \_\_\_\_
-* **What I got wrong and why:** \_\_\_\_
+* **Result:** heap Dijkstra relaxations slope 1.0005, array Dijkstra ops slope 1.994, Bellman-Ford ops slope 1.07 and time slope 1.13 (CI 0.51-1.75, R2 0.92, noisy). At V=4000 Bellman-Ford took 1.29x the heap Dijkstra time. At V=250 array Dijkstra took 5.0x the heap time.
+* **What I got wrong and why:** Two predictions missed. (1) I expected Bellman-Ford to be 2-20x slower than heap Dijkstra at V=4000; it was only 1.3x. Bellman-Ford needed about 8-9 rounds at every size (ops 39,984 / 79,984 / 179,982 divided by 2E arcs), because random sparse graphs have a small diameter, so its cost stayed close to linear and my hand-written Python heap has a large constant. (2) I expected heap and array Dijkstra to be within a factor 2 at V=250 with a crossover before V=1000. Array Dijkstra was already 5x slower at V=250 (63,748 counted operations against 1,248 relaxations), so there is no crossover in the tested range; I overestimated the constant of the Python heap.
 
 ## Entry 3 - Module C (owner: Shadab) - scheduling\_vs\_n
 
@@ -29,8 +29,8 @@
 * **Expected winner:** binary-search DP, but only by a constant factor.
 * **Numeric prediction:** both slopes between 1.0 and 1.3 (not 2.0); ratio (quadratic/binary time) at n = 8000 between 1.1 and 3.
 * **Reasoning:** the O(n^2) bound needs a window to look back over many others. In pooled data each case occupies its own 1440-minute day (shift 1440\*i), so a back-scan only crosses the windows of the same day (tens, not thousands). I expect the quadratic baseline to look almost linear on this data - a clash between theory and data I want to confirm and explain in the report.
-* **Result:** \_\_\_\_
-* **What I got wrong and why:** \_\_\_\_
+* **Result:** binary-search DP time slope 1.18, quadratic DP time slope 1.16, ops slopes 1.13 and 1.09, quadratic/binary-search time ratio at n=8000 is 1.16.
+* **What I got wrong and why:** Nothing outside tolerance, the ratio (1.16) is just above my lower bound of 1.1. The result confirms the clash between theory and data I expected: the O(n^2) bound does not appear because pooled windows are spread over separate days, so the back-scan crosses only a few dozen windows (269,294 against 165,069 counted operations at n=8000).
 
 ## Entry 4 - Module D (owner: Shahnawaz) - queue\_vs\_m
 
