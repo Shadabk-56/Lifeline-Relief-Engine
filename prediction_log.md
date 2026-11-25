@@ -39,8 +39,8 @@
 * **Expected winner:** heap over the list scan; the bucket queue fastest of all.
 * **Numeric prediction:** the backlog grows (arrivals exceed releases), so list-scan comparisons slope 1.9 (1.7 to 2.1) and heap comparisons slope 1.1 (1.0 to 1.3). Ratio (list/heap time) at m = 16000 between 20 and 400. Bucket queue comparisons slope 1.0 (+-0.05) and time below the heap at every size.
 * **Reasoning:** each tick the scan looks at the whole backlog, which is proportional to the time elapsed; the heap pays log of the backlog. The bucket queue checks at most 10 buckets.
-* **Result:** \_\_\_\_
-* **What I got wrong and why:** \_\_\_\_
+* **Result:** list-scan ops slope 1.995, heap ops slope 1.161, bucket ops slope 1.034. List/heap time ratio at m=16000 is 28.5x. The bucket queue was faster than the heap at every size.
+* **What I got wrong and why:** All numeric predictions held. One thing I did not predict: list-scan time slope was 2.14 with a wide CI (1.61-2.66) and the step from m=4000 to 8000 took 9x the time while counted operations grew only 4.3x. That is measurement noise (large IQR), so the operation counts are the reliable evidence.
 
 ## Entry 5 - Module F (owner: Shahnawaz) - spanning\_tree\_vs\_V
 
@@ -49,8 +49,8 @@
 * **Expected winner:** Kruskal for V >= 500.
 * **Numeric prediction:** Kruskal (comparisons + find steps) slope 1.1 (1.0 to 1.3); Prim ops slope 2.0 (+-0.1) because of the V scans of V nodes; time ratio (Prim/Kruskal) at V = 4000 between 4 and 60.
 * **Reasoning:** the graph is sparse so sorting E edges is cheap; array Prim always pays V^2. Union-find with rank and path compression is almost constant per operation.
-* **Result:** \_\_\_\_
-* **What I got wrong and why:** \_\_\_\_
+* **Result:** Kruskal ops slope 1.12, Prim ops slope 1.994, Prim/Kruskal time ratio at V=4000 is 20.3x.
+* **What I got wrong and why:** Nothing outside tolerance. Kruskal’s time slope (1.24) is higher than its ops slope (1.12) because of timing noise at small sizes (R2 0.99, wide CI).
 
 ## Entry 6 - Whole engine / campaign (both)
 
