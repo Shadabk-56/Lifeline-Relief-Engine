@@ -1,0 +1,16 @@
+FAULT-INJECTION REPORT
+============================================================
+A1 wrong boundary: crate that exactly fills the truck is never taken
+   suite tests.test_a: clean run passes | with the bug: 6 failing test(s) -> CAUGHT
+A2 wrong tie rule: equal ratios broken by crate_id descending
+   suite tests.test_a: clean run passes | with the bug: 1 failing test(s) -> CAUGHT
+B1 wrong cost model: penalty of the source instead of the destination
+   suite tests.test_b: clean run passes | with the bug: 4 failing test(s) -> CAUGHT
+C1 wrong compatibility: touching windows treated as overlapping
+   suite tests.test_c: clean run passes | with the bug: 4 failing test(s) -> CAUGHT
+D1 wrong tie rule: equal urgency broken by alarm_id descending
+   suite tests.test_d: clean run passes | with the bug: 6 failing test(s) -> CAUGHT
+F1 missing check: Kruskal takes the most expensive edges first
+   suite tests.test_f: clean run passes | with the bug: 2 failing test(s) -> CAUGHT
+============================================================
+ALL 6 INJECTED FAULTS CAUGHT

@@ -1,0 +1,61 @@
+==============================================================================
+CASE 1-23  tier M  story 6  V=41 E=47 crates=144 capacity=676 windows=68 alarms=279 waves=5
+==============================================================================
+
+DAY 1 - Normal | destination 2 | closed roads 0 | reachable 41/41
+  B route: cost 39 over 1 roads (fewest-roads route: 1 roads, cost 39)
+  A load : 82 crates, weight 676/676, value DP 5720 vs greedy 5720 (greedy = 100.0% of optimum)
+  C windows: 55 available; most windows 12; best value 832 (earliest-finish greedy gets value 711)
+  D alarms: 279 alarms, first released [1, 3, 5, 7, 2], last tick 278; mean wait of priority>=8: heap 0.3 vs FIFO 40.8
+  F cable : 41 locations linked by 40 roads, total cable cost 1920
+  checks  : Dijkstra == Bellman-Ford on all 41 locations; route uses only open roads and its cost is recomputed; load weight 676 <= capacity 676; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+
+DAY 2 - Storm | destination 10 | closed roads 9 | reachable 32/41
+  B route: cost 231 over 4 roads (fewest-roads route: 4 roads, cost 258)  <-- fewest roads is NOT cheapest
+  A load : 81 crates, weight 676/676, value DP 6199 vs greedy 6194 (greedy = 99.9% of optimum)
+  C windows: 54 available; most windows 12; best value 816 (earliest-finish greedy gets value 660)
+  D alarms: 280 alarms, first released [1, 3, 5, 7, 280], last tick 279; mean wait of priority>=8: heap 0.3 vs FIFO 41.4
+  F cable : 32 locations linked by 31 roads, total cable cost 1596
+  checks  : Dijkstra == Bellman-Ford on all 41 locations; route uses only open roads and its cost is recomputed; load weight 676 <= capacity 676; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+
+DAY 3 - Food shortage | destination 5 | closed roads 2 | reachable 38/41
+  B route: cost 66 over 2 roads (fewest-roads route: 2 roads, cost 66)
+  A load : 81 crates, weight 676/676, value DP 6087 vs greedy 6078 (greedy = 99.9% of optimum)
+  C windows: 54 available; most windows 11; best value 680 (earliest-finish greedy gets value 614)
+  D alarms: 279 alarms, first released [1, 3, 5, 7, 2], last tick 278; mean wait of priority>=8: heap 0.3 vs FIFO 40.8
+  F cable : 38 locations linked by 37 roads, total cable cost 1776
+  checks  : Dijkstra == Bellman-Ford on all 41 locations; route uses only open roads and its cost is recomputed; load weight 676 <= capacity 676; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+
+DAY 4 - Dangerous area | destination 2 | closed roads 7 | reachable 37/41
+  B route: cost 39 over 1 roads (fewest-roads route: 1 roads, cost 39)
+  A load : 82 crates, weight 676/676, value DP 5720 vs greedy 5720 (greedy = 100.0% of optimum)
+  C windows: 54 available; most windows 10; best value 622 (earliest-finish greedy gets value 570)
+  D alarms: 279 alarms, first released [1, 3, 5, 7, 2], last tick 278; mean wait of priority>=8: heap 0.3 vs FIFO 40.8
+  F cable : 37 locations linked by 36 roads, total cable cost 1777
+  checks  : Dijkstra == Bellman-Ford on all 41 locations; route uses only open roads and its cost is recomputed; load weight 676 <= capacity 676; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+
+DAY 5 - Medical emergency | destination 10 | closed roads 4 | reachable 40/41
+  B route: cost 157 over 4 roads (fewest-roads route: 4 roads, cost 174)  <-- fewest roads is NOT cheapest
+  A load : 82 crates, weight 676/676, value DP 11124 vs greedy 11102 (greedy = 99.8% of optimum)
+  C windows: 55 available; most windows 11; best value 789 (earliest-finish greedy gets value 641)
+  D alarms: 280 alarms, first released [1, 280, 3, 5, 7], last tick 279; mean wait of priority>=8: heap 0.3 vs FIFO 41.4
+  F cable : 40 locations linked by 39 roads, total cable cost 2025
+  checks  : Dijkstra == Bellman-Ford on all 41 locations; route uses only open roads and its cost is recomputed; load weight 676 <= capacity 676; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+
+DAY 6 - Flood | destination 5 | closed roads 23 | reachable 3/41
+  B route: NONE - destination unreachable, trip skipped
+  A load : skipped (no trip)
+  C windows: 55 available; most windows 12; best value 832 (earliest-finish greedy gets value 711)
+  D alarms: 279 alarms, first released [1, 3, 5, 7, 2], last tick 278; mean wait of priority>=8: heap 0.3 vs FIFO 40.8
+  F cable : 3 locations linked by 2 roads, total cable cost 110
+  checks  : Dijkstra == Bellman-Ford on all 41 locations; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+  note    : destination unreachable: trip skipped, no load
+
+DAY 7 - Evacuation | destination 2 | closed roads 23 | reachable 3/41
+  B route: NONE - destination unreachable, trip skipped
+  A load : no loading today
+  C windows: 54 available; most windows 12; best value 816 (earliest-finish greedy gets value 660)
+  D alarms: 279 alarms, first released [1, 3, 5, 7, 2], last tick 278; mean wait of priority>=8: heap 0.3 vs FIFO 40.8
+  F cable : 3 locations linked by 2 roads, total cable cost 110
+  checks  : Dijkstra == Bellman-Ford on all 41 locations; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+  note    : destination unreachable: trip skipped, no load

@@ -1,0 +1,63 @@
+==============================================================================
+CASE 1-48  tier X  story 1  V=2325 E=4647 crates=797 capacity=3738 windows=1381 alarms=4467 waves=2
+==============================================================================
+
+DAY 1 - Normal | destination 2324 | closed roads 0 | reachable 2325/2325
+  B route: cost 10612 over 2324 roads (fewest-roads route: 1162 roads, cost 66883)  <-- fewest roads is NOT cheapest
+  A load : 481 crates, weight 3738/3738, value DP 31865 vs greedy 31857 (greedy = 100.0% of optimum)
+  C windows: 1105 available; most windows 41; best value 2563 (earliest-finish greedy gets value 1997)
+  D alarms: 4467 alarms, first released [3, 5, 4, 8, 10], last tick 4466; mean wait of priority>=8: heap 0.4 vs FIFO 726.2
+  F cable : 2325 locations linked by 2324 roads, total cable cost 69723
+  checks  : Dijkstra == Bellman-Ford on all 2325 locations; route uses only open roads and its cost is recomputed; load weight 3738 <= capacity 3738; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+
+DAY 2 - Storm | destination 1905 | closed roads 677 | reachable 88/2325
+  B route: NONE - destination unreachable, trip skipped
+  A load : skipped (no trip)
+  C windows: 1105 available; most windows 41; best value 2444 (earliest-finish greedy gets value 1917)
+  D alarms: 4468 alarms, first released [4468, 5, 4, 8, 10], last tick 4467; mean wait of priority>=8: heap 0.4 vs FIFO 726.7
+  F cable : 88 locations linked by 87 roads, total cable cost 3446
+  checks  : Dijkstra == Bellman-Ford on all 2325 locations; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+  note    : destination unreachable: trip skipped, no load
+
+DAY 3 - Food shortage | destination 1404 | closed roads 303 | reachable 2123/2325
+  B route: cost 9877 over 1329 roads (fewest-roads route: 727 roads, cost 39213)  <-- fewest roads is NOT cheapest
+  A load : 479 crates, weight 3738/3738, value DP 46455 vs greedy 46454 (greedy = 100.0% of optimum)
+  C windows: 1105 available; most windows 46; best value 2804 (earliest-finish greedy gets value 2283)
+  D alarms: 4467 alarms, first released [3, 5, 4, 8, 10], last tick 4466; mean wait of priority>=8: heap 0.4 vs FIFO 726.2
+  F cable : 2123 locations linked by 2122 roads, total cable cost 67966
+  checks  : Dijkstra == Bellman-Ford on all 2325 locations; route uses only open roads and its cost is recomputed; load weight 3738 <= capacity 3738; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+
+DAY 4 - Dangerous area | destination 2324 | closed roads 677 | reachable 88/2325
+  B route: NONE - destination unreachable, trip skipped
+  A load : skipped (no trip)
+  C windows: 1104 available; most windows 44; best value 2606 (earliest-finish greedy gets value 2103)
+  D alarms: 4467 alarms, first released [3, 5, 4, 8, 10], last tick 4466; mean wait of priority>=8: heap 0.4 vs FIFO 726.2
+  F cable : 88 locations linked by 87 roads, total cable cost 3446
+  checks  : Dijkstra == Bellman-Ford on all 2325 locations; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+  note    : destination unreachable: trip skipped, no load
+
+DAY 5 - Medical emergency | destination 1905 | closed roads 303 | reachable 2123/2325
+  B route: cost 14143 over 1789 roads (fewest-roads route: 985 roads, cost 53277)  <-- fewest roads is NOT cheapest
+  A load : 484 crates, weight 3738/3738, value DP 37230 vs greedy 37230 (greedy = 100.0% of optimum)
+  C windows: 1105 available; most windows 42; best value 2586 (earliest-finish greedy gets value 1990)
+  D alarms: 4468 alarms, first released [4468, 5, 4, 8, 10], last tick 4467; mean wait of priority>=8: heap 0.4 vs FIFO 726.7
+  F cable : 2123 locations linked by 2122 roads, total cable cost 67966
+  checks  : Dijkstra == Bellman-Ford on all 2325 locations; route uses only open roads and its cost is recomputed; load weight 3738 <= capacity 3738; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+
+DAY 6 - Flood | destination 1404 | closed roads 980 | reachable 88/2325
+  B route: NONE - destination unreachable, trip skipped
+  A load : skipped (no trip)
+  C windows: 1105 available; most windows 41; best value 2563 (earliest-finish greedy gets value 1997)
+  D alarms: 4467 alarms, first released [3, 5, 4, 8, 10], last tick 4466; mean wait of priority>=8: heap 0.4 vs FIFO 726.2
+  F cable : 88 locations linked by 87 roads, total cable cost 3715
+  checks  : Dijkstra == Bellman-Ford on all 2325 locations; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+  note    : destination unreachable: trip skipped, no load
+
+DAY 7 - Evacuation | destination 2324 | closed roads 980 | reachable 88/2325
+  B route: NONE - destination unreachable, trip skipped
+  A load : no loading today
+  C windows: 1105 available; most windows 41; best value 2444 (earliest-finish greedy gets value 1917)
+  D alarms: 4467 alarms, first released [3, 5, 4, 8, 10], last tick 4466; mean wait of priority>=8: heap 0.4 vs FIFO 726.2
+  F cable : 88 locations linked by 87 roads, total cable cost 3715
+  checks  : Dijkstra == Bellman-Ford on all 2325 locations; staffed windows are pairwise compatible (touching allowed); one alarm per tick, always the most urgent present; cable layout is a spanning tree of the reachable set; Kruskal == Prim
+  note    : destination unreachable: trip skipped, no load
