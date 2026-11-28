@@ -1,230 +1,110 @@
-<div align="center">
+# LIFELINE - Algorithmic Relief-Command Engine (Group 31)
 
-# 🚑 LIFELINE
-### Algorithmic Relief-Command Engine
+Design and Analysis of Algorithms, NUCES Islamabad. Members: Shadab Ahad (24I-3053-A), Muhammad Shahnawaz (24I-4087-A).
+Iteration 1 (data, validator, proposal) is described in `docs/README_iteration1.md`. This file is Iteration 2.
 
-**Design and Analysis of Algorithms · BS Data Science & AI · NUCES Islamabad**
+## 1. Setup and run commands
+Python 3.9+ (tested on 3.12). Dependencies: `pip install -r requirements.txt` (numpy, pandas, openpyxl, scipy, matplotlib).
+Always run from the repository root.
 
-![Group](https://img.shields.io/badge/Group-31-1f3b5c?style=for-the-badge)
-![Section](https://img.shields.io/badge/Section-A-1f3b5c?style=for-the-badge)
-![Phase](https://img.shields.io/badge/Phase-Iteration%201-orange?style=for-the-badge)
-![Validation](https://img.shields.io/badge/Validator-50%2F50%20PASS-brightgreen?style=for-the-badge)
-![Tests](https://img.shields.io/badge/Broken%20copies%20rejected-33%2F33-brightgreen?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
-
-*A disaster-relief world where every operational decision hides a classic algorithm problem.*
-
-[Overview](#-overview) · [Quick start](#-quick-start) · [The data](#-the-data) · [Validator](#-the-validator) · [Algorithms](#-selected-algorithms) · [Structure](#-repository-structure) · [Team](#-team)
-
-</div>
-
----
-
-## 📖 Overview
-
-**Operation LIFELINE** is the relief command after a flood, earthquake or cyclone. Roads are damaged, supplies are scarce, rescue windows overlap and alarms compete for attention. Our job as its engineering team is to:
-
-1. **Generate** a synthetic, reproducible dataset of 50 disaster cases from six case studies,
-2. **Validate** it with an independent checker that rejects bad data,
-3. **Select and justify** the algorithms that will solve each decision in Iteration 2.
-
-This repository holds **Iteration 1: data generation, validation and algorithm selection**. Iteration 2 (implementation, experiments, seven-day campaign) will be added here later.
-
-```mermaid
-flowchart LR
-    A[Group seed 31] --> B[Generator notebook]
-    B --> C[(cases.xlsx<br/>50 cases · 20 sheets)]
-    C --> D[Validator notebook]
-    D --> E{All rules V1-V8}
-    E -->|PASS| F[validation_report.txt]
-    E -->|FAIL| B
-    G[35 test workbooks<br/>2 valid · 33 broken] --> D
-    C --> H[Proposal: algorithm selection]
-```
-
----
-
-## 🚀 Quick start
-
-> **Requirements:** Python 3.9+, Jupyter, and `pip install openpyxl numpy`
-
-| Step | What to do | Result |
-|---|---|---|
-| 1 | Clone this repository | Local copy |
-| 2 | Open `generator/generator.ipynb` → **Kernel → Restart & Run All** | `cases.xlsx` is written (about 15 seconds) |
-| 3 | Open `validator/validator.ipynb` → **Kernel → Restart & Run All** | Prints `50/50 cases PASS`, rebuilds the tests, writes `validation_report.txt` |
-
-```bash
-git clone https://github.com/Shadabk-56/24I-3053-A_24I-4087-A.git
-cd 24I-3053-A_24I-4087-A
-pip install openpyxl numpy jupyter
-jupyter notebook
-```
-
-Everything is **deterministic**: all randomness comes from the group seed (31) and the case number, so a rerun produces an identical workbook.
-
----
-
-## 🗃️ The data
-
-`cases.xlsx` contains **exactly 50 cases** in **20 sheets**, written only by the generator (never edited by hand).
-
-| Tier | Cases | Size | Purpose |
-|---|---|---|---|
-| **S** | 00 – 19 | small | exhaustive search is possible, so tier S has verified optimal answers (`claims`) |
-| **M** | 20 – 39 | medium | realistic mid-size instances |
-| **L** | 40 – 45 | large | up to ~2,000 locations, 5,000 alarms |
-| **X** | 46 – 49 | trap cases | deliberately hostile but valid |
-
-### 🌍 Six case studies
-
-Case `k` belongs to story `(k mod 6) + 1`.
-
-| # | Story | What makes it special |
-|---|---|---|
-| 1 | 🌊 **Delta Flood** | flat delta, roads under water in waves, food and water matter most |
-| 2 | 🏔️ **Mountain Earthquake** | near-tree road map, urgent medical needs, bursts of alarms |
-| 3 | 🌀 **Coastal Cyclone** | many shelters, short overlapping rescue windows, noisy radio using all 38 symbols |
-| 4 | 🏙️ **Urban Flash Flood** | dense network, more than 1.5 alarms per tick, rare crates |
-| 5 | ⛰️ **Landslide Corridor** | single mountain highway, a collapse cuts a target off |
-| 6 | 🏕️ **Outbreak Camp** | perishable supplies, one beacon symbol dominates the radio log |
-
-### 🪤 The four trap cases
-
-<details>
-<summary><b>46 · Dock-order trap</b> — click to expand</summary>
-
-1,500–3,000 crates whose weight, expiry and serial are sorted ascending and value is sorted descending. Sorting routines that pick the first or last element as pivot degrade to quadratic time.
-</details>
-
-<details>
-<summary><b>47 · Best-looking-crate trap</b> — click to expand</summary>
-
-One tiny crate with the best value per kg blocks two crates that would fill the truck. Greedy by value per kg reaches only **111 of the optimum 200 (55.5%)**.
-</details>
-
-<details>
-<summary><b>48 · Shortest-looks-cheapest trap</b> — click to expand</summary>
-
-A path of 1,500–3,000 locations with a two-road shortcut. The fewest-roads route costs **126** while the cheapest route costs **35** (3.6 times more).
-</details>
-
-<details>
-<summary><b>49 · Near-miss trap</b> — click to expand</summary>
-
-94% of a 50,000–100,000 symbol log is one repeated symbol, and the long patterns differ only in their last symbol. Naive matching comes close to a match at almost every position before failing.
-</details>
-
-### 📊 Dataset at a glance
-
-| Fact | Value |
+| Purpose | Command |
 |---|---|
-| Cases | 50 (20 S · 20 M · 6 L · 4 X) |
-| Sheets | 20 (exact headers and order) |
-| Tier S where value-per-kg greedy is not optimal | 17 of 20 (5 required) |
-| Tier S where the fewest-roads route is not the cheapest | 11 of 20 (5 required) |
-| Largest case | 1,961 locations · 4,803 alarms · 2,792 windows |
-| File size | about 3.6 MB |
+| Unit, integration, reference tests | `python -m unittest discover -s tests -t .` |
+| Fault-injection tests (6 planted bugs, all must be caught) | `python -m tests.fault_injection` |
+| Seven-day campaign on five cases (readable output, saved in `results/`) | `python -m src.cli campaign --data cases.xlsx` |
+| Campaign on chosen cases | `python -m src.cli campaign --data cases.xlsx --cases 31-04 31-41 31-47` |
+| All experiments (full sizes; long) | `python -m src.experiments --data cases.xlsx --out results` |
+| Smoke test of the experiments | `python -m src.experiments --data cases.xlsx --out results --quick` |
+| Fits and plots from `results/results.csv` | `python -m src.analysis --results results/results.csv --out results` |
 
----
+**Data.** All reported results use the master dataset **master_release_v1 (2026-11-12)**; `cases.csv` SHA-256 =
+`9cd8989098ccac9c16d4f8031217fd298f88b9ca6dbb8c473e4a4b4c906038c4` (all 20 files verified against CHECKSUMS.txt by `make_sample`).
+The full CSVs (358 MB) are not in the repository. Our sample (seed 31, positions 3, 10, 17, ... of every tier: 20 S, 60 M, 14 L, 15 X cases = 109 cases) is extracted once with
+`python -m src.make_sample --master <master folder> --out <sample folder>`; its case list is `results/sample_manifest.txt`, its version is `results/master_version.txt`.
+Every other command takes `--data <sample folder>`; set `$env:LIFELINE_DATA=<sample folder>` (PowerShell) before the tests. `cases.xlsx` (our own Iteration 1 file) also works as `--data`.
+Experiments pool consecutive tier-M cases of the sample (Section 4.3); networks are synthetic, seed 31 + V.
 
-## ✅ The validator
+Random seeds: group seed 31 everywhere (synthetic networks use 31 + V). No other randomness in `src/`.
 
-The validator **never imports the generator**. It re-reads `cases.xlsx` and recomputes everything: counts, lengths, connectivity, planted objects, claims (with different algorithms from the generator), signature rules, variety rules and trap rules.
-
-| Check | What it covers |
-|---|---|
-| **V1** | exactly 20 sheets with the right headers, 50 case ids, correct tier and scenario |
-| **V2** | every size and value is inside its range |
-| **V3** | identifiers are unique and consecutive, every reference exists |
-| **V4** | network is connected before closures, waves are disjoint and within their size limit |
-| **V5** | pattern counts, edit bounds, log parts, tier S claims |
-| **V6** | planted objects: tour, vertex cover, safety assignment, ration selection |
-| **V7** | signature rules of each story and the variety rules across cases |
-| **V8** | the four trap rules |
-
-It also **rejects bad data**. `validator/tests/` holds 2 valid single-case workbooks and 33 deliberately broken copies (disconnected network, duplicate crate id, wrong pattern count, invalid tour, out-of-range weight, broken safety assignment, and more). `validation_report.txt` shows every one being rejected.
-
-<details>
-<summary><b>Latest result</b> — click to expand</summary>
-
-```text
-SUMMARY: 50/50 cases PASS, 0 workbook-level problems
-TEST SUMMARY: 2 valid copies passed, 33/33 broken copies rejected.
-OVERALL: ALL CHECKS BEHAVED AS EXPECTED
+## 2. Structure
 ```
-</details>
-
----
-
-## 🧠 Selected algorithms
-
-Full justification, including when each choice would fail, is in [`proposal.pdf`](proposal.pdf).
-
-| Module | Decision | Primary | Baseline |
-|---|---|---|---|
-| **A** Relief inventory | what to load on the truck | dynamic programming, O(nW) | greedy by exact value per weight |
-| **B** Route planning | which route to drive | Dijkstra with heap, O((V+E) log V); BFS for fewest roads | Bellman-Ford |
-| **C** Rescue scheduling | which windows to staff | earliest-finish greedy for count; weighted-interval DP for value | O(n²) DP |
-| **D** Emergency queue | which alarm first | binary heap | unsorted list with scan |
-| **F** Network planning | how to lay cable | Kruskal with union-find | Prim with array |
-
----
-
-## 📁 Repository structure
-
-```text
-24I-3053-A_24I-4087-A/
-├── cases.xlsx               # the 50-case dataset (written by the generator)
-├── generator/
-│   ├── generator.ipynb      # data generator (run top to bottom)
-│   └── README.md
-├── validator/
-│   ├── validator.ipynb      # validator, test builder and report writer
-│   ├── tests/               # 2 valid + 33 broken workbooks
-│   └── README.md
-├── validation_report.txt    # validator output: 50 PASS + every broken copy rejected
-├── approach.md / .pdf       # approach note (4 parts)
-├── proposal.pdf             # two-page algorithm-selection report + work division
-├── docs/                    # proposal build script, commit note
-├── members.txt
-└── repository.txt
+src/structures.py   merge sort, binary min-heap, union-find (own code, with operation counters)
+src/data_loader.py  cases.xlsx / master CSV loader, pooling and synthetic networks (pandas used for file reading only)
+src/module_a.py     A  knapsack: DP (primary), greedy by exact ratio (baseline)
+src/module_b.py     B  Dijkstra+binary heap (primary), Bellman-Ford and array Dijkstra (baselines), BFS fewest roads
+src/module_c.py     C  earliest-finish greedy (count), weighted-interval DP with binary search (primary), O(n^2) DP (baseline)
+src/module_d.py     D  binary heap (primary), list scan (baseline), bucket queue (extra), FIFO (campaign comparison)
+src/module_f.py     F  Kruskal + union-find (primary), Prim with array (baseline)
+src/validation.py   invariant checks run on every output (load, windows, route, release order, cable)
+src/campaign.py     seven-day coordinator;  src/cli.py command line
+src/experiments.py  timing/ops/memory runner;  src/analysis.py fits and plots
+tests/              unit, integration, reference (tier-S claims, brute force), fault injection
+results/            results.csv, fits.csv, plots/, campaign_*.txt, test_output.txt, fault_injection_report.txt
 ```
+Libraries: pandas/openpyxl (reading the workbook/CSVs), numpy and scipy (percentiles and regression in the analysis only),
+matplotlib (plots), unittest (tests). No library performs sorting, heap, shortest-path, spanning-tree, knapsack or scheduling
+work inside an evaluated algorithm. Reference checks in `tests/` (brute force, Floyd-Warshall, brute-force MST) are kept apart from `src/`.
 
----
+## 3. Problem definitions (as implemented)
+- **A Relief inventory.** Input: n crates (weight w, value v of the day), capacity W. Output: set of crates with total weight <= W and maximum total value.
+  DP over capacity, O(nW) time, one byte row per crate for reconstruction (O(nW) bytes). Greedy: ratio v/w compared by cross-multiplication, ties by crate_id, skip what does not fit.
+- **B Route planning.** Input: V locations, E roads, today's blocked roads, source 0. Cost of step u->v = minutes + penalty(v). Output: cheapest route and cost or none,
+  reachable set, a fewest-roads route (level-by-level, neighbours in ascending id).
+- **C Rescue scheduling.** Input: n windows, touching windows compatible. Output: most windows (greedy by finish) or most total value (weighted DP).
+- **D Emergency queue.** Input: m alarms. One alarm released per tick, the most urgent present (priority desc, tick asc, id asc). If nothing is present the clock jumps to the next arrival.
+- **F Network planning.** Locations reachable from the HQ today; roads linking them with minimum total cable cost (spanning tree of the reachable set).
+- **Campaign.** Seven days of Section 7.4 on one case. Each day: apply the change, check reachability, route (B), load (A, days 1-6 and only if the trip is made), windows (C, window_id + day divisible by 5 unavailable),
+  alarms (D, extra priority-9 / priority-10 alarm at tick 0 on days 2 / 5), cable (F). Every output passes `src/validation.py`; every primary is compared with its baseline on the same day.
 
-## 🛣️ Project progress
-
-- [x] Group seed and private repository set up
-- [x] Generator for all 20 sheets
-- [x] Four trap cases built and checked
-- [x] Tier S claims by exhaustive search
-- [x] Independent validator (V1 to V8)
-- [x] 35 test workbooks and validation report
-- [x] Approach note
-- [x] Algorithm-selection proposal
-- [ ] **Iteration 2:** implement algorithms A, B, C, D, F from scratch
-- [ ] Unit, integration and fault-injection tests
-- [ ] Experiments with timing, operation counts and growth fits
-- [ ] Seven-day campaign
-- [ ] Recommendation and final report
-
----
-
-## 👥 Team
-
-| Member | Roll number | Section |
+## 4. Operation counts (definitions)
+`ops` in results.csv is one number per algorithm; `note` holds every counter as JSON. Preprocessing (sorting) is included in the counters and listed separately as `comparisons`.
+| Module | `ops` = | Meaning |
 |---|---|---|
-| **Shadab Ahad** | 24I-3053 | A |
-| **Muhammad Shahnawaz** | 24I-4087 | A |
+| A dp | cells | table cells computed, sum over crates of (W - w + 1) |
+| A greedy | comparisons | key comparisons of the merge sort (cross-multiplications) |
+| B heap Dijkstra / Bellman-Ford | relaxations | directed steps tested for improvement (queue ops, nodes visited, edges examined also in `note`) |
+| B array Dijkstra | relaxations + comparisons | steps tested + scan comparisons for the nearest unfinished node |
+| C | comparisons + pred_steps | sort comparisons + predecessor-search steps (binary search or linear back-scan) |
+| D | comparisons | heap key comparisons / list-scan comparisons / bucket checks |
+| F kruskal | comparisons + find_steps | sort comparisons + union-find find calls (edges examined, unions in `note`) |
+| F prim | comparisons + edges_examined | array scans + edges looked at |
 
----
+Timing: single-threaded, one fresh process per measurement, 1 discarded warm-up then median of 5 runs with IQR (Q3-Q1), instance building and data loading excluded,
+memory = peak extra bytes of one run measured with `tracemalloc`. A run above 5 minutes is killed and recorded as DNF; larger sizes of that algorithm are recorded DNF without running.
+Hardware and software are written to `results/environment.txt` by every run. Growth fits: log-log least squares, slope with 95% CI (t distribution), R^2, and the relative error of predicting the largest size from the smaller ones (`results/fits.csv`).
 
-<div align="center">
+## 5. Testing
+`python -m unittest discover -s tests -t .` runs 39 tests (output in `results/test_output.txt`): random inputs against brute force (A, C, F), against Floyd-Warshall (B),
+all tier-S `claims` (cargo, window count, window value), boundary cases (exact fit, nothing fits, empty input, touching windows, idle ticks, closed roads, single location),
+the trap cases (47: greedy <= 60% of optimum; 48: fewest-roads route >= 1.5 x cheapest), and the campaign on S, M, L and trap cases including unreachable destinations.
+**Fault injection** (`tests/fault_injection.py`, report in `results/fault_injection_report.txt`): six bugs are planted one at a time (A1 wrong boundary, A2 wrong tie rule, B1 penalty of the source,
+C1 touching windows rejected, D1 wrong urgency tie rule, F1 most expensive edges first); the matching suite must fail on each. It does on all six.
+**A failure we found and fixed.** The first DP capped its inner loop at the running total weight; the tests (greedy beat the "exact" DP on random inputs) exposed that values above the cap were stale. The loop now runs over the full capacity.
 
-*Course: Design and Analysis of Algorithms · Group 31*
+## 6. Changes from the Iteration 1 proposal
+| Item | Proposal | Implemented | Reason |
+|---|---|---|---|
+| A memory | O(W) values, O(nW) to rebuild | O(W) values plus O(nW) bytes | reconstruction needs the "taken" table |
+| D | binary heap vs list scan | plus bucket queue and FIFO | bucket queue was named in the proposal as the faster alternative; FIFO only for the campaign comparison |
+| B baseline | Bellman-Ford (and array Dijkstra) | both measured | proposal listed both |
+Modules A, B, C, D, F as proposed; H and I are not implemented.
 
-**🚀 Built at FAST-NUCES, Islamabad Campus**
+## 7. Recommendation (Problem N)
+Evidence: `results/results.csv`, `results/fits.csv`, Figures in `results/plots/` (experiments of Section 4) and `results/campaign_*.txt`.
+| Module | Ship | Evidence | Assumption | Wrong when ... (measurement that tells) |
+|---|---|---|---|---|
+| A | DP knapsack | exact; ops slope 1.96, time slope 2.01; trap 47: greedy reaches 20% of the optimum (campaign 1-47 day 1) | W stays in the thousands (table n x W bytes, 8.2 MB at n = 1600) | capacities in grams or n x W above ~10^8 (peak `mem_bytes` of A/dp near the machine budget); then branch and bound or an approximation scheme, greedy as fallback |
+| B | heap Dijkstra (+ BFS for reachability) | relaxation count slope 1.0005; 38x faster than array Dijkstra at V = 4000 (experiment B); fewest-roads route costs 6.3x the cheapest on trap 48 | sparse maps, E <= 3V | dense maps, E/V above ~V/log V (compare ops of the two Dijkstra versions) |
+| C | binary-search DP (greedy for the count) | both DPs slope ~1.2; earliest-finish reaches only 47-92% of the best value in the campaign | one staffing team | several teams or setup times (interval partitioning needed); the O(n^2) baseline is only 1.16x slower on pooled data, so the choice rests on worst-case safety |
+| D | bucket queue (heap if priorities may grow) | heap 28x faster than list scan, bucket 1.4x faster than heap at m = 16000; heap wait of urgent alarms 2.0 ticks vs 803.5 for FIFO on case 1-43 | 10 priority levels, no cancellation | alarms can be cancelled or re-prioritised, or many priority levels (distinct priorities in the feed > ~100) |
+| F | Kruskal + union-find | ops slope 1.12 vs 1.99 for array Prim; 20x faster at V = 4000 | sparse graph, several components after closures | dense graph, E near V^2 (E/V above ~V/log V) |
 
-</div>
+Ranked failure modes of the whole engine: (1) a destination cut off by closures with no fallback (case 1-48 lost 4 of 7 days; measure the share of skipped days per case);
+(2) the knapsack table growing beyond memory (peak memory of A/dp); (3) alarm backlog: 1.5 alarms per tick never drains, so low-priority alarms wait for thousands of ticks (measure maximum wait per priority).
+
+## 8. Known limitations
+- Crate expiry is not used by the campaign (the statement's calendar does not use it).
+- Pure-Python DP: about n*W loop iterations; large W (grams) would not fit in memory.
+- The first run of `Dataset` on `cases.xlsx` writes `.cache_*.pkl` files next to it (ignored by git) to make later runs fast.
+- Pooled alarms have a constant arrival rate, so the backlog (and the list-scan cost) is a property of the pooling; see the prediction log.
+- All results in `results/` were produced on the master sample stated above, on one laptop (see `results/environment.txt`); timing of runs of a few milliseconds is noisy, so operation counts are the main growth evidence.
