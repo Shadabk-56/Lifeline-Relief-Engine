@@ -108,3 +108,10 @@ Ranked failure modes of the whole engine: (1) a destination cut off by closures 
 - The first run of `Dataset` on `cases.xlsx` writes `.cache_*.pkl` files next to it (ignored by git) to make later runs fast.
 - Pooled alarms have a constant arrival rate, so the backlog (and the list-scan cost) is a property of the pooling; see the prediction log.
 - All results in `results/` were produced on the master sample stated above, on one laptop (see `results/environment.txt`); timing of runs of a few milliseconds is noisy, so operation counts are the main growth evidence.
+
+## 9. Bonus: web interface
+`python -m src.ui --data "<sample folder>" --results results` starts a local server (standard library only) and opens http://127.0.0.1:8000 in the browser (Ctrl+C stops it).
+- **7-day campaign:** choose a case, press *Play the seven days*, click a day: route, load, windows, alarms, cable layout, the checks that passed, and a map (closed roads dashed red, route green, reachable and cut-off locations coloured; large maps show the route only).
+- **Modules:** run A, B, C, D or F alone for any day of the calendar with its own inputs (capacity, destination, number of alarms shown).
+- **Experiments:** log-log plots of time and operation counts of every module from `results/results.csv`, with the growth fits.
+- Invalid input (negative capacity, unknown destination or case) shows a readable message; long computations show a progress indicator. Code: `src/ui.py` (API) and `src/ui/index.html` (page).
