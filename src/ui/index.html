@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFELINE Relief-Command Engine</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1d2733;--mute:#66758a;--line:#dde3ec;--brand:#1f3a5f;--ok:#1e8e5a;--bad:#c0392b;--warn:#d68910;--blue:#2e86de}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:var(--brand);color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+header h1{font-size:20px;margin:0;letter-spacing:.5px}
+header .sub{opacity:.75;font-size:12px}
+header .grow{flex:1}
+select,input,button{font:inherit}
+select,input{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+button{padding:8px 14px;border:0;border-radius:6px;background:var(--blue);color:#fff;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.08)} button:disabled{background:#9db4cf;cursor:wait}
+button.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px}
+.chip b{color:var(--brand)}
+nav.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+nav.tabs button{background:transparent;color:var(--mute);border-radius:6px 6px 0 0;padding:9px 16px}
+nav.tabs button.on{background:#fff;color:var(--brand);border:1px solid var(--line);border-bottom:2px solid #fff;margin-bottom:-2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:14px;color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.day{flex:1;min-width:120px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:9px;cursor:pointer;text-align:left;color:var(--ink);font-weight:400}
+.day.on{border-color:var(--blue);box-shadow:0 0 0 2px #cfe3fa}
+.day .n{font-weight:700;color:var(--brand)} .day .e{font-size:12px;color:var(--mute)}
+.day .s{margin-top:4px;font-size:12px;font-weight:600}
+.day.go .s{color:var(--ok)} .day.skip .s{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#eef2f8;color:var(--brand);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.kv{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--line)}
+.kv{gap:12px}.kv span:first-child{color:var(--mute);white-space:nowrap}.kv span:last-child{text-align:right}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.warn{color:var(--warn);font-weight:600}
+.muted{color:var(--mute)}
+.loading{display:flex;align-items:center;gap:10px;color:var(--mute);padding:14px}
+.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:s 0.8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#fdecea;color:#7b1d14;border:1px solid #f1b5ae;padding:10px 16px;border-radius:8px;display:none;max-width:90%;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+svg text{font-family:inherit}
+.bar{height:12px;border-radius:6px;background:#e4eaf3;overflow:hidden}.bar>div{height:100%;background:var(--blue)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
+.row label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:3px}
+.path{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.node{background:#eaf2fd;border:1px solid #bcd6f7;border-radius:5px;padding:1px 6px;font-size:12px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+@media(max-width:600px){header h1{font-size:17px}.day{min-width:90px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>LIFELINE</h1><div class="sub">Algorithmic Relief-Command Engine - Group 31</div></div>
+  <div class="grow"></div>
+  <label class="sub">Case&nbsp;<select id="caseSel" aria-label="Choose a case"></select></label>
+</header>
+<main>
+  <div id="summary" class="chips"></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="campaign" class="on">7-day campaign</button>
+    <button data-tab="modules">Modules</button>
+    <button data-tab="experiments">Experiments</button>
+  </nav>
+
+  <section id="tab-campaign">
+    <div class="card">
+      <div class="row"><button id="runCampaign">Play the seven days</button>
+      <span class="muted">Runs modules B, A, C, D and F every day, checks every output and compares each with its baseline.</span></div>
+      <div id="campaignOut"><div class="empty">Choose a case and press <b>Play the seven days</b>.</div></div>
+    </div>
+  </section>
+
+  <section id="tab-modules" hidden>
+    <div class="card">
+      <div class="row">
+        <label>Module<select id="modSel">
+          <option value="a">A - Relief inventory (knapsack)</option><option value="b">B - Route planning</option>
+          <option value="c">C - Rescue scheduling</option><option value="d">D - Emergency queue</option>
+          <option value="f">F - Network planning (cable)</option></select></label>
+        <label>Day of the calendar<select id="daySel"></select></label>
+        <label id="capWrap">Truck capacity<input id="capIn" type="number" min="1" style="width:110px"></label>
+        <label id="destWrap" hidden>Destination location<input id="destIn" type="number" min="0" style="width:110px"></label>
+        <label id="firstWrap" hidden>Alarms shown<input id="firstIn" type="number" min="1" max="200" value="25" style="width:90px"></label>
+        <button id="runModule">Run</button>
+      </div>
+      <div id="moduleOut"><div class="empty">Pick a module and press <b>Run</b>.</div></div>
+    </div>
+  </section>
+
+  <section id="tab-experiments" hidden>
+    <div class="card">
+      <div class="row"><label>Module<select id="expSel"></select></label>
+      <span class="muted">Measured on the master sample: median of 5 runs, log-log axes.</span></div>
+      <div id="expOut"><div class="loading"><div class="spin"></div>Loading results ...</div></div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="alert"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const EVENTS=['Normal','Storm','Food shortage','Dangerous area','Medical emergency','Flood','Evacuation'];
+let CUR=null, GRAPH=null, LAYOUT=null, CAMP=null, EXP=null;
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',6000)}
+async function api(path,params){
+  const q=new URLSearchParams(params||{}).toString();
+  let r;
+  try{r=await fetch(path+(q?'?'+q:''))}catch(e){toast('Cannot reach the server. Is "python -m src.ui" still running?');throw e}
+  const j=await r.json();
+  if(!r.ok){toast(j.error||'Request failed');throw new Error(j.error)}
+  return j;
+}
+function busy(el,btn,text){el.innerHTML='<div class="loading"><div class="spin"></div>'+esc(text)+'</div>';if(btn)btn.disabled=true}
+
+// ---------------------------------------------------------------- case selection
+async function init(){
+  const cases=await api('/api/cases');
+  const sel=$('#caseSel');
+  const tiers={S:'Tier S (small)',M:'Tier M (medium)',L:'Tier L (large)',X:'Tier X (traps)'};
+  for(const t of ['S','M','L','X']){
+    const g=document.createElement('optgroup');g.label=tiers[t];
+    for(const c of cases.filter(c=>c.tier===t)){const o=document.createElement('option');o.value=c.id;o.textContent=c.id+'  -  '+c.story_name+(t==='X'?' (case '+c.case_no+')':'');g.appendChild(o)}
+    sel.appendChild(g);
+  }
+  const d=$('#daySel');for(let i=1;i<=7;i++){const o=document.createElement('option');o.value=i;o.textContent='Day '+i+' - '+EVENTS[i-1];d.appendChild(o)}
+  sel.onchange=loadCase;
+  const prefer=cases.find(c=>c.tier==='M')||cases[0];sel.value=prefer.id;
+  await loadCase();
+}
+async function loadCase(){
+  const id=$('#caseSel').value;
+  try{
+    CUR=await api('/api/case',{id});GRAPH=await api('/api/graph',{id});
+  }catch(e){return}
+  LAYOUT=null;CAMP=null;
+  $('#summary').innerHTML=[['Story',CUR.story_name],['Tier',CUR.tier],['Locations',fmt(CUR.V)],['Roads',fmt(CUR.E)],['Crates',fmt(CUR.crates)],['Capacity',fmt(CUR.capacity)],
+    ['Windows',fmt(CUR.windows)],['Alarms',fmt(CUR.alarms)],['Closure waves',CUR.waves],['Targets',CUR.targets.join(', ')]].map(x=>'<span class="chip">'+x[0]+': <b>'+esc(x[1])+'</b></span>').join('');
+  $('#capIn').value=CUR.capacity;$('#destIn').value=CUR.targets[0];
+  $('#campaignOut').innerHTML='<div class="empty">Case <b>'+esc(CUR.id)+'</b> loaded. Press <b>Play the seven days</b>.</div>';
+  $('#moduleOut').innerHTML='<div class="empty">Pick a module and press <b>Run</b>.</div>';
+}
+
+// ---------------------------------------------------------------- tabs
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  for(const t of ['campaign','modules','experiments'])$('#tab-'+t).hidden=(t!==b.dataset.tab);
+  if(b.dataset.tab==='experiments'&&!EXP)loadExperiments();
+};
+
+// ---------------------------------------------------------------- campaign
+$('#runCampaign').onclick=async()=>{
+  if(!CUR){toast('Choose a case first.');return}
+  const btn=$('#runCampaign');busy($('#campaignOut'),btn,'Playing seven days on case '+CUR.id+' (large cases take a few seconds) ...');
+  try{CAMP=await api('/api/campaign',{id:CUR.id});renderCampaign(1)}
+  catch(e){$('#campaignOut').innerHTML='<div class="empty bad">The campaign could not be played. See the message below.</div>'}
+  btn.disabled=false;
+};
+function renderCampaign(sel){
+  const days=CAMP.days;
+  let h='<div class="days">'+days.map(d=>'<button class="day '+(d.trip_made?'go':'skip')+(d.day===sel?' on':'')+'" data-day="'+d.day+'"><div class="n">Day '+d.day+'</div><div class="e">'+esc(d.event)+'</div><div class="s">'+(d.trip_made?'trip made':(d.day===7?'no route':'trip skipped'))+'</div></button>').join('')+'</div>';
+  const d=days[sel-1];
+  h+='<div id="dayDetail"></div>';
+  $('#campaignOut').innerHTML=h;
+  $('#campaignOut').querySelectorAll('.day').forEach(b=>b.onclick=()=>renderCampaign(+b.dataset.day));
+  $('#dayDetail').innerHTML=dayDetail(d);
+  drawMap($('#mapBox'),d.map);
+}
+function kv(a,b,cls){return '<div class="kv"><span>'+a+'</span><span class="'+(cls||'')+'">'+b+'</span></div>'}
+function dayDetail(d){
+  const r=d.route,l=d.load,w=d.windows,a=d.alarms,c=d.cable;
+  let h='<div class="grid">';
+  h+='<div class="card"><h3>B - Route to location '+d.dest+'</h3>'+kv('Closed roads',fmt(d.blocked_roads))+kv('Reachable from HQ',fmt(d.reachable)+' / '+fmt(CUR.V));
+  if(r){h+=kv('Cheapest route cost','<b>'+fmt(r.cost)+'</b> ('+r.roads+' roads)')+kv('Fewest-roads route',r.fewest_roads+' roads, cost '+fmt(r.fewest_roads_cost),r.fewest_roads_cost>r.cost?'warn':'')}
+  else h+=kv('Route','none - destination unreachable','bad');
+  h+='</div>';
+  h+='<div class="card"><h3>A - Truck load</h3>';
+  if(l){h+=kv('Crates loaded',l.crates)+kv('Weight',l.weight+' / '+l.capacity)+kv('Value, DP (optimal)','<b>'+fmt(l.value_dp)+'</b>')+kv('Value, greedy',fmt(l.value_greedy)+' ('+l.greedy_pct_of_opt+'%)',l.greedy_pct_of_opt<90?'bad':'')
+    +'<div class="bar" style="margin-top:6px"><div style="width:'+Math.min(100,l.greedy_pct_of_opt)+'%"></div></div><div class="muted" style="font-size:12px">greedy as % of the optimum</div>'}
+  else h+='<div class="muted">'+(d.day===7?'No loading on day 7.':'Skipped: no trip today.')+'</div>';
+  h+='</div>';
+  h+='<div class="card"><h3>C - Rescue windows</h3>'+kv('Available today',w.available)+kv('Most windows',w.best_count)+kv('Best total value','<b>'+fmt(w.best_value)+'</b>')+kv('Earliest-finish gets',fmt(w.earliest_finish_value),w.earliest_finish_value<w.best_value?'warn':'')+'</div>';
+  h+='<div class="card"><h3>D - Alarms</h3>'+kv('Alarms today',fmt(a.count))+kv('First released','#'+a.first_released.join(', #'))+kv('Mean wait, priority 8+ (heap)',a.avg_wait_p8plus_heap+' ticks','ok')+kv('Mean wait, priority 8+ (FIFO)',a.avg_wait_p8plus_fifo+' ticks','bad')+'</div>';
+  h+='<div class="card"><h3>F - Cable layout</h3>'+kv('Locations linked',fmt(c.locations))+kv('Roads used',fmt(c.roads))+kv('Total cable cost','<b>'+fmt(c.cost)+'</b>')+'</div>';
+  h+='<div class="card"><h3>Checks passed</h3>'+d.checks.map(x=>'<div class="ok" style="font-size:12px;padding:2px 0">&#10003; '+esc(x)+'</div>').join('')+(d.note?'<div class="warn" style="margin-top:6px">'+esc(d.note)+'</div>':'')+'</div>';
+  h+='</div>';
+  h+='<div class="card"><h3>Map of the day</h3><div id="mapBox"></div></div>';
+  return h;
+}
+
+// ---------------------------------------------------------------- map (SVG)
+function layout(g){
+  if(LAYOUT)return LAYOUT;
+  const n=g.V;let x=[],y=[];
+  for(let i=0;i<n;i++){const a=2*Math.PI*i/n;x.push(500+300*Math.cos(a)+Math.random()*30);y.push(250+200*Math.sin(a)+Math.random()*30)}
+  const E=g.edges;
+  for(let it=0;it<220;it++){
+    const fx=new Array(n).fill(0),fy=new Array(n).fill(0);
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let dx=x[i]-x[j],dy=y[i]-y[j],d2=dx*dx+dy*dy+0.01,f=2200/d2,d=Math.sqrt(d2);fx[i]+=f*dx/d;fy[i]+=f*dy/d;fx[j]-=f*dx/d;fy[j]-=f*dy/d}
+    for(const e of E){const i=e[0],j=e[1];let dx=x[j]-x[i],dy=y[j]-y[i],d=Math.sqrt(dx*dx+dy*dy)+0.01,f=(d-45)*0.04;fx[i]+=f*dx/d;fy[i]+=f*dy/d;fx[j]-=f*dx/d;fy[j]-=f*dy/d}
+    const cool=1-it/260;
+    for(let i=0;i<n;i++){x[i]+=Math.max(-12,Math.min(12,fx[i]))*cool;y[i]+=Math.max(-12,Math.min(12,fy[i]))*cool}
+  }
+  const minx=Math.min(...x),maxx=Math.max(...x),miny=Math.min(...y),maxy=Math.max(...y);
+  LAYOUT=x.map((v,i)=>[30+(v-minx)/(maxx-minx||1)*940,25+(y[i]-miny)/(maxy-miny||1)*430]);
+  return LAYOUT;
+}
+function drawMap(box,m){
+  const g=GRAPH;
+  const legend='<div class="legend"><span><i style="background:#1e8e5a"></i>route</span><span><i style="background:#c0392b"></i>closed road</span><span><i style="background:#2e86de"></i>reachable</span><span><i style="background:#c9d2de"></i>cut off</span><span><i style="background:#1d2733"></i>HQ (0)</span><span><i style="background:#d68910"></i>destination</span></div>';
+  if(g.V>150){
+    if(!m.path){box.innerHTML='<div class="empty">The map has '+fmt(g.V)+' locations; the destination is unreachable today ('+fmt(m.reachable.length)+' locations remain connected to the HQ, '+fmt(m.blocked.length)+' roads are closed).</div>';return}
+    const p=m.path,W=1000,H=140,step=(W-60)/Math.max(1,p.length-1);
+    let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Route">';
+    s+='<line x1="30" y1="70" x2="'+(30+step*(p.length-1))+'" y2="70" stroke="#1e8e5a" stroke-width="4"/>';
+    p.forEach((v,i)=>{const cx=30+step*i,col=i===0?'#1d2733':(i===p.length-1?'#d68910':'#1e8e5a');
+      s+='<circle cx="'+cx+'" cy="70" r="'+(p.length>60?3:7)+'" fill="'+col+'"/>';
+      if(p.length<=24||i===0||i===p.length-1)s+='<text x="'+cx+'" y="'+(i%2?100:50)+'" font-size="11" text-anchor="middle" fill="#1d2733">'+v+'</text>'});
+    s+='</svg>';
+    box.innerHTML='<div class="muted" style="margin-bottom:6px">Large map ('+fmt(g.V)+' locations): showing only the cheapest route, '+(p.length-1)+' roads. '+fmt(m.blocked.length)+' roads closed, '+fmt(m.reachable.length)+' locations reachable.</div>'+s+legend;return}
+  const P=layout(g),reach=new Set(m.reachable),blocked=new Set(m.blocked);
+  const pe=new Set();if(m.path)for(let i=0;i+1<m.path.length;i++)pe.add(Math.min(m.path[i],m.path[i+1])+'-'+Math.max(m.path[i],m.path[i+1]));
+  let s='<svg viewBox="0 0 1000 480" width="100%" role="img" aria-label="Network map">';
+  for(const e of g.edges){const a=P[e[0]],b=P[e[1]],key=e[0]+'-'+e[1];
+    let col='#c9d2de',w=1.3,dash='';
+    if(blocked.has(e[2])){col='#c0392b';w=2;dash=' stroke-dasharray="5 4"'}
+    else if(pe.has(key)){col='#1e8e5a';w=4}
+    s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+col+'" stroke-width="'+w+'"'+dash+'/>'}
+  for(let i=0;i<g.V;i++){const p=P[i];let col=reach.has(i)?'#2e86de':'#c9d2de',r=5;
+    if(i===0){col='#1d2733';r=9}if(i===m.dest){col='#d68910';r=9}
+    s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+col+'"><title>location '+i+' ('+g.types[i]+', penalty '+g.penalty[i]+')</title></circle>';
+    if(g.V<=60||i===0||i===m.dest)s+='<text x="'+(p[0]+8)+'" y="'+(p[1]-8)+'" font-size="10" fill="#1d2733">'+i+'</text>'}
+  s+='</svg>';
+  box.innerHTML=(m.path?'':'<div class="bad" style="margin-bottom:6px">Destination '+m.dest+' is cut off today - no route.</div>')+s+legend;
+}
+
+// ---------------------------------------------------------------- modules
+const modSel=$('#modSel');
+function modFields(){const m=modSel.value;$('#capWrap').hidden=(m!=='a');$('#destWrap').hidden=(m!=='b');$('#firstWrap').hidden=(m!=='d')}
+modSel.onchange=modFields;modFields();
+$('#runModule').onclick=async()=>{
+  if(!CUR){toast('Choose a case first.');return}
+  const m=modSel.value,btn=$('#runModule'),out=$('#moduleOut');
+  const params={id:CUR.id,day:$('#daySel').value};
+  if(m==='a')params.capacity=$('#capIn').value;
+  if(m==='b')params.dest=$('#destIn').value||'';
+  if(m==='d')params.first=$('#firstIn').value;
+  busy(out,btn,'Running module '+m.toUpperCase()+' ...');
+  try{const r=await api('/api/module/'+m,params);out.innerHTML=renderModule(m,r)}
+  catch(e){out.innerHTML='<div class="empty bad">Nothing to show. See the message below.</div>'}
+  btn.disabled=false;
+};
+function renderModule(m,r){
+  if(m==='a')return '<div class="grid"><div class="card"><h3>DP (exact)</h3>'+kv('Value','<b>'+fmt(r.dp.value)+'</b>')+kv('Weight',r.dp.weight+' / '+r.capacity)+kv('Crates',r.dp.ids.length)+kv('Time',(r.dp.seconds*1000).toFixed(2)+' ms')+'</div>'
+    +'<div class="card"><h3>Greedy by value per kg</h3>'+kv('Value','<b>'+fmt(r.greedy.value)+'</b>')+kv('Weight',r.greedy.weight+' / '+r.capacity)+kv('Crates',r.greedy.ids.length)+kv('Time',(r.greedy.seconds*1000).toFixed(2)+' ms')+'</div>'
+    +'<div class="card"><h3>Comparison</h3>'+kv('Greedy reaches',r.greedy_pct+'% of the optimum',r.greedy_pct<90?'bad':'ok')+'<div class="bar" style="margin:6px 0"><div style="width:'+Math.min(100,r.greedy_pct)+'%"></div></div><div class="muted">'+esc(r.note)+' '+r.crates+' crates in the case.</div></div></div>'
+    +'<div class="card"><h3>Crates loaded by the DP</h3><div class="path">'+r.dp.ids.map(i=>'<span class="node">#'+i+'</span>').join('')+'</div></div>';
+  if(m==='b'){
+    if(!r.reachable)return '<div class="card"><h3>Route to location '+r.dest+' (day '+r.day+')</h3><div class="bad">Unreachable today. '+fmt(r.blocked)+' roads are closed and only '+fmt(r.reachable_count)+' locations stay connected to the HQ. No trip is made.</div></div>';
+    return '<div class="grid"><div class="card"><h3>Cheapest route (Dijkstra, heap)</h3>'+kv('Cost','<b>'+fmt(r.cost)+'</b>')+kv('Roads',r.path.length-1)+'<div class="path" style="margin-top:6px">'+pathHtml(r.path)+'</div></div>'
+      +'<div class="card"><h3>Fewest-roads route (BFS)</h3>'+kv('Cost',fmt(r.fewest_cost),r.fewest_cost>r.cost?'warn':'')+kv('Roads',r.fewest_path.length-1)+'<div class="path" style="margin-top:6px">'+pathHtml(r.fewest_path)+'</div></div>'
+      +'<div class="card"><h3>Network today</h3>'+kv('Closed roads',fmt(r.blocked))+kv('Reachable from HQ',fmt(r.reachable_count))+(r.fewest_cost>r.cost?'<div class="warn" style="margin-top:6px">Fewest roads is not the cheapest here.</div>':'')+'</div></div>';
+  }
+  if(m==='c')return '<div class="grid"><div class="card"><h3>Plan</h3>'+kv('Windows available',r.available)+kv('Most windows possible',r.best_count)+kv('Best total value','<b>'+fmt(r.best_value)+'</b> ('+r.staffed_value+' windows)')+'</div></div>'+timeline(r);
+  if(m==='d')return '<div class="grid"><div class="card"><h3>Waiting time of urgent alarms (priority 8+)</h3>'+kv('Alarms',fmt(r.alarms))+kv('Heap queue',r.mean_wait_heap+' ticks','ok')+kv('First come, first served',r.mean_wait_fifo+' ticks','bad')+'</div></div>'
+    +'<div class="card"><h3>First '+r.first.length+' alarms released (one per tick)</h3><table><tr><th>Alarm</th><th class="num">Priority</th><th class="num">Arrived (tick)</th><th class="num">Released (tick)</th></tr>'+r.first.map(x=>'<tr><td>#'+x.alarm_id+'</td><td class="num">'+x.priority+'</td><td class="num">'+x.arrived+'</td><td class="num">'+x.released+'</td></tr>').join('')+'</table></div>';
+  if(m==='f')return '<div class="grid"><div class="card"><h3>Cable layout (Kruskal)</h3>'+kv('Locations linked',fmt(r.locations))+kv('Roads used',fmt(r.roads))+kv('Total cable cost','<b>'+fmt(r.cost)+'</b>')+kv('Prim (check)',fmt(r.prim_cost),r.prim_cost===r.cost?'ok':'bad')+'</div></div>';
+}
+function pathHtml(p){const s=p.length>40?p.slice(0,18).concat(['...'],p.slice(-18)):p;return s.map(v=>v==='...'?'<span class="muted">...</span>':'<span class="node">'+v+'</span>').join('<span class="muted">&rarr;</span>')}
+function timeline(r){
+  const ws=r.windows,lanes=[];const pos={};
+  ws.slice().sort((a,b)=>a.start-b.start).forEach(w=>{let k=lanes.findIndex(e=>e<=w.start);if(k<0){k=lanes.length;lanes.push(0)}lanes[k]=w.finish;pos[w.id]=k});
+  const L=lanes.length,H=Math.min(L,40)*14+40;
+  let s='<svg viewBox="0 0 1000 '+H+'" width="100%" role="img" aria-label="Window timeline">';
+  for(let t=0;t<=1440;t+=240){const x=40+t/1440*940;s+='<line x1="'+x+'" y1="16" x2="'+x+'" y2="'+(H-6)+'" stroke="#e3e8f0"/><text x="'+x+'" y="11" font-size="10" text-anchor="middle" fill="#66758a">'+t+'</text>'}
+  ws.forEach(w=>{const k=pos[w.id];if(k>=40)return;const x=40+w.start/1440*940,wd=Math.max(2,(w.finish-w.start)/1440*940);
+    const col=w.in_value_plan?'#1e8e5a':(w.in_count_plan?'#2e86de':'#c9d2de');
+    s+='<rect x="'+x+'" y="'+(20+k*14)+'" width="'+wd+'" height="11" rx="3" fill="'+col+'"><title>window '+w.id+': '+w.start+'-'+w.finish+' min, value '+w.value+'</title></rect>'});
+  s+='</svg>';
+  return '<div class="card"><h3>Windows over the day (minutes)</h3>'+s+'<div class="legend"><span><i style="background:#1e8e5a"></i>in the best-value plan</span><span><i style="background:#2e86de"></i>only in the most-windows plan</span><span><i style="background:#c9d2de"></i>not staffed</span></div>'+(r.truncated?'<div class="muted">Showing the first 150 of '+r.available+' available windows.</div>':'')+'</div>';
+}
+
+// ---------------------------------------------------------------- experiments
+async function loadExperiments(){
+  try{EXP=await api('/api/experiments')}catch(e){$('#expOut').innerHTML='<div class="empty bad">Experiment results are not available. See the message below.</div>';return}
+  const mods=[...new Set(EXP.rows.map(r=>r.module))];
+  const names={A:'A - Relief inventory',B:'B - Route planning',C:'C - Rescue scheduling',D:'D - Emergency queue',F:'F - Network planning'};
+  $('#expSel').innerHTML=mods.map(m=>'<option value="'+m+'">'+(names[m]||m)+'</option>').join('');
+  $('#expSel').onchange=renderExp;renderExp();
+}
+function chart(series,ykey,ylabel,xlabel){
+  const W=520,H=300,L=62,B=44,T=12,R=12;
+  const pts=series.flatMap(s=>s.pts.map(p=>[p.x,p[ykey]])).filter(p=>p[1]>0);
+  if(!pts.length)return '<div class="muted">no data</div>';
+  const lx=pts.map(p=>Math.log2(p[0])),ly=pts.map(p=>Math.log10(p[1]));
+  const x0=Math.min(...lx),x1=Math.max(...lx),y0=Math.floor(Math.min(...ly)),y1=Math.ceil(Math.max(...ly));if(y1<=y0)y1=y0+1;
+  const X=v=>L+(Math.log2(v)-x0)/(x1-x0||1)*(W-L-R),Y=v=>T+(1-(Math.log10(v)-y0)/(y1-y0||1))*(H-T-B);
+  const cols=['#2e86de','#c0392b','#1e8e5a','#d68910'];
+  let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(ylabel)+'">';
+  for(let e=y0;e<=y1;e++){const y=Y(Math.pow(10,e));s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e3e8f0"/><text x="'+(L-6)+'" y="'+(y+4)+'" font-size="10" text-anchor="end" fill="#66758a">1e'+e+'</text>'}
+  const xs=[...new Set(series.flatMap(s=>s.pts.map(p=>p.x)))].sort((a,b)=>a-b);
+  xs.forEach(v=>{const x=X(v);s+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+(H-B)+'" stroke="#eef1f6"/><text x="'+x+'" y="'+(H-B+14)+'" font-size="10" text-anchor="middle" fill="#66758a">'+fmt(v)+'</text>'});
+  series.forEach((sr,i)=>{const c=cols[i%4],p=sr.pts.filter(q=>q[ykey]>0);
+    s+='<polyline fill="none" stroke="'+c+'" stroke-width="2.2" points="'+p.map(q=>X(q.x)+','+Y(q[ykey])).join(' ')+'"/>';
+    p.forEach(q=>s+='<circle cx="'+X(q.x)+'" cy="'+Y(q[ykey])+'" r="3.5" fill="'+c+'"><title>'+esc(sr.name)+', size '+fmt(q.x)+': '+q[ykey]+'</title></circle>')});
+  s+='<text x="'+(L+(W-L-R)/2)+'" y="'+(H-6)+'" font-size="11" text-anchor="middle" fill="#1d2733">'+esc(xlabel)+'</text>';
+  s+='<text transform="translate(13 '+(T+(H-T-B)/2)+') rotate(-90)" font-size="11" text-anchor="middle" fill="#1d2733">'+esc(ylabel)+'</text></svg>';
+  return s+'<div class="legend">'+series.map((sr,i)=>'<span><i style="background:'+cols[i%4]+'"></i>'+esc(sr.name)+'</span>').join('')+'</div>';
+}
+function renderExp(){
+  const m=$('#expSel').value,rows=EXP.rows.filter(r=>r.module===m&&r.status==='OK'&&r.time_s);
+  const algs=[...new Set(rows.map(r=>r.algorithm))];
+  const series=algs.map(a=>({name:a,pts:rows.filter(r=>r.algorithm===a).map(r=>({x:+r.size,t:+r.time_s,o:+r.ops})).sort((p,q)=>p.x-q.x)}));
+  const xl={A:'number of crates n',B:'number of locations V',C:'number of windows n',D:'number of alarms m',F:'number of locations V'}[m]||'size';
+  const fits=EXP.fits.filter(f=>f.module===m);
+  let h='<div class="grid"><div class="card"><h3>Median run time</h3>'+chart(series,'t','seconds (median of 5)',xl)+'</div><div class="card"><h3>Main operation count</h3>'+chart(series,'o','operations',xl)+'</div></div>';
+  h+='<div class="card"><h3>Growth fits (log-log least squares)</h3><table><tr><th>Algorithm</th><th>Quantity</th><th class="num">Slope</th><th class="num">95% CI</th><th class="num">R&sup2;</th></tr>'+fits.map(f=>'<tr><td>'+esc(f.algorithm)+'</td><td>'+(f.quantity==='time_s'?'time':'operations')+'</td><td class="num">'+(+f.slope).toFixed(2)+'</td><td class="num">'+(+f.ci_low).toFixed(2)+' to '+(+f.ci_high).toFixed(2)+'</td><td class="num">'+(+f.r2).toFixed(3)+'</td></tr>').join('')+'</table></div>';
+  $('#expOut').innerHTML=h;
+}
+init();
+</script>
+</body>
+</html>
