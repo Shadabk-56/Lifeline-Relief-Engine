@@ -1,4 +1,6 @@
 .ipynb_checkpoints/
 __pycache__/
+.cache_*.pkl
+data/
 *.csv
-phase2/results/cache/.cache_*.pkl
+!results/*.csv
